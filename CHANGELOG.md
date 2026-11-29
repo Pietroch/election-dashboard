@@ -8,3 +8,4 @@ The format follows Keep a Changelog, and the project uses Semantic Versioning.
 ### Added
 
 - Elections results CSV file.
+- Sample votes dataset and its description.
