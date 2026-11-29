@@ -1,0 +1,9 @@
+{
+    "recommendations": [
+        "ms-python.python",
+        "ms-vscode.powershell",
+        "ms-azuretools.vscode-containers",
+        "ms-azuretools.vscode-bicep",
+        "redhat.vscode-yaml"
+    ]
+}

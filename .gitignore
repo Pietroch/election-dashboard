@@ -1,0 +1,23 @@
+# Python
+.venv/
+__pycache__/
+
+# Environment
+.env
+
+# Data
+data/raw/
+*.duckdb
+
+# dbt
+dbt/target/
+dbt/dbt_packages/
+dbt/logs/
+
+# Power BI local files
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+
+# Windows
+Thumbs.db
+desktop.ini

@@ -1,0 +1,16 @@
+{
+    "chat.disableAIFeatures": true,
+    "editor.insertSpaces": true,
+    "editor.tabSize": 4,
+    "editor.detectIndentation": false,
+    "editor.renderWhitespace": "boundary",
+    "files.encoding": "utf8",
+    "files.insertFinalNewline": true,
+    "files.trimFinalNewlines": true,
+    "files.trimTrailingWhitespace": true,
+    "[python]": { "editor.rulers": [72, 79] },
+    "[sql]": { "editor.rulers": [80] },
+    "[yaml]": { "editor.tabSize": 2 },
+    "[markdown]": { "editor.wordWrap": "on" },
+    "terminal.integrated.defaultProfile.windows": "PowerShell"
+}
