@@ -1,0 +1,59 @@
+﻿Type de ligne,Date,Élection,Type d'élection,Tour,Personne,Participation,Commune de résidence,Lieu de vote,Pays du lieu de vote,Territoire du scrutin,Nature du choix,Choix,Tête de liste,Parti ou étiquette,Couleur politique,Certitude du choix,Remarque
+Vote,2012-04-22,Présidentielle 2012,Présidentielle,1,Zelda,Voté,Rennes,Rennes,France,France,Candidat,François Bayrou,,Mouvement démocrate,Centre,Certain,
+Vote,2012-04-22,Présidentielle 2012,Présidentielle,1,Link,Voté,Morthomiers,Morthomiers,France,France,Candidat,François Hollande,,Parti socialiste,Gauche,Certain,Morthomiers (Cher) : lieu confirmé par l'utilisateur (avant 2017)
+Vote,2012-04-22,Présidentielle 2012,Présidentielle,1,Mario,Voté,Strasbourg,Strasbourg,France,France,Candidat,Marine Le Pen,,Front national,Extrême droite,Certain,
+Vote,2012-04-22,Présidentielle 2012,Présidentielle,1,Luigi,Voté,Strasbourg,Strasbourg,France,France,Candidat,Nicolas Sarkozy,,Union pour un mouvement populaire,Droite,Certain,
+Vote,2012-05-06,Présidentielle 2012,Présidentielle,2,Zelda,Voté,Rennes,Rennes,France,France,Candidat,Nicolas Sarkozy,,Union pour un mouvement populaire,Droite,Certain,
+Vote,2012-05-06,Présidentielle 2012,Présidentielle,2,Link,Voté,Morthomiers,Morthomiers,France,France,Candidat,François Hollande,,Parti socialiste,Gauche,Certain,Morthomiers (Cher) : lieu confirmé par l'utilisateur (avant 2017)
+Vote,2012-05-06,Présidentielle 2012,Présidentielle,2,Mario,Blanc,Strasbourg,Strasbourg,France,France,,,,,,Sans objet,
+Vote,2012-05-06,Présidentielle 2012,Présidentielle,2,Luigi,Voté,Strasbourg,Strasbourg,France,France,Candidat,Nicolas Sarkozy,,Union pour un mouvement populaire,Droite,Certain,
+Vote,2012-06-10,Législatives 2012,Législatives,1,Link,Voté,Morthomiers,Morthomiers,France,2e circonscription du Cher,Candidat,,,,,Inconnu,À départager : PS (A. Sinsoulier-Bigot) ou FG-PCF (N. Sansu)
+Vote,2012-06-17,Législatives 2012,Législatives,2,Link,Abstention,Morthomiers,Morthomiers,France,2e circonscription du Cher,,,,,,Sans objet,Tour absent de l'historique de participation fourni : abstention
+Vote,2014-03-23,Municipales 2014,Municipales,1,Link,Voté,Morthomiers,Morthomiers,France,Morthomiers,Candidat,,,,,Inconnu,Commune de moins de 1 000 habitants : candidats non retrouvés
+Vote,2015-03-22,Départementales 2015,Départementales,1,Link,Abstention,Morthomiers,Morthomiers,France,Canton de Chârost,,,,,,Sans objet,Tour absent de l'historique de participation fourni : abstention
+Vote,2015-03-29,Départementales 2015,Départementales,2,Link,Voté,Morthomiers,Morthomiers,France,Canton de Chârost,Binôme,Roger Jacquet / Nadine Méchin,,"Front de gauche (PCF, PG)",Gauche,Probable,Seul binôme de gauche au second tour : choix déduit de PS ou PC ou LFI
+Vote,2015-12-06,Régionales 2015,Régionales,1,Link,Voté,Morthomiers,Morthomiers,France,Région Centre-Val de Loire,Liste,,,,,Inconnu,À départager : PS (F. Bonneau) ou PCF-PG (N. Sansu)
+Vote,2015-12-13,Régionales 2015,Régionales,2,Link,Abstention,Morthomiers,Morthomiers,France,Région Centre-Val de Loire,,,,,,Sans objet,Tour absent de l'historique de participation fourni : abstention
+Vote,2017-04-23,Présidentielle 2017,Présidentielle,1,Zelda,Voté,Rennes,Rennes,France,France,Candidat,Emmanuel Macron,,En Marche !,Centre,Certain,
+Vote,2017-04-23,Présidentielle 2017,Présidentielle,1,Link,Voté,Tours,Tours,France,France,Candidat,Benoît Hamon,,Parti socialiste,Gauche,Certain,"Tours : lieu confirmé par l'utilisateur (France, 2017 à 2021)"
+Vote,2017-04-23,Présidentielle 2017,Présidentielle,1,Mario,Voté,Strasbourg,Strasbourg,France,France,Candidat,Marine Le Pen,,Front national,Extrême droite,Certain,
+Vote,2017-04-23,Présidentielle 2017,Présidentielle,1,Luigi,Voté,Strasbourg,Strasbourg,France,France,Candidat,François Asselineau,,Union populaire républicaine,Extrême droite,Certain,
+Vote,2017-05-07,Présidentielle 2017,Présidentielle,2,Zelda,Voté,Rennes,Rennes,France,France,Candidat,Emmanuel Macron,,En Marche !,Centre,Certain,
+Vote,2017-05-07,Présidentielle 2017,Présidentielle,2,Link,Voté,Tours,Tours,France,France,Candidat,Emmanuel Macron,,En Marche !,Centre,Certain,"Tours : lieu confirmé par l'utilisateur (France, 2017 à 2021)"
+Vote,2017-05-07,Présidentielle 2017,Présidentielle,2,Mario,Voté,Strasbourg,Strasbourg,France,France,Candidat,Marine Le Pen,,Front national,Extrême droite,Certain,
+Vote,2017-05-07,Présidentielle 2017,Présidentielle,2,Luigi,Voté,Strasbourg,Strasbourg,France,France,Candidat,Emmanuel Macron,,En Marche !,Centre,Certain,
+Vote,2017-06-11,Législatives 2017,Législatives,1,Link,Voté,Tours,Tours,France,1re circonscription d'Indre-et-Loire,Candidat,Jean-Patrick Gille,,Parti socialiste,Gauche,Probable,"Participation certaine aux deux tours ; choix probable, indiqué par l'utilisateur"
+Vote,2017-06-18,Législatives 2017,Législatives,2,Link,Voté,Tours,Tours,France,1re circonscription d'Indre-et-Loire,Candidat,Jean-Patrick Gille,,Parti socialiste,Gauche,Probable,"Participation certaine aux deux tours ; choix probable, indiqué par l'utilisateur"
+Vote,2022-04-10,Présidentielle 2022,Présidentielle,1,Zelda,Voté,Rennes,Rennes,France,France,Candidat,Emmanuel Macron,,La République en Marche,Centre,Certain,
+Vote,2022-04-10,Présidentielle 2022,Présidentielle,1,Link,Voté,Woluwe-Saint-Lambert,Bruxelles,Belgique,France,Candidat,Jean-Luc Mélenchon,,La France insoumise,Gauche,Certain,
+Vote,2022-04-10,Présidentielle 2022,Présidentielle,1,Mario,Voté,Strasbourg,Strasbourg,France,France,Candidat,Marine Le Pen,,Rassemblement national,Extrême droite,Certain,
+Vote,2022-04-10,Présidentielle 2022,Présidentielle,1,Luigi,Voté,Strasbourg,Strasbourg,France,France,Candidat,Valérie Pécresse,,Les Républicains,Droite,Certain,
+Vote,2022-04-24,Présidentielle 2022,Présidentielle,2,Zelda,Voté,Rennes,Rennes,France,France,Candidat,Emmanuel Macron,,La République en Marche,Centre,Certain,
+Vote,2022-04-24,Présidentielle 2022,Présidentielle,2,Link,Blanc,Woluwe-Saint-Lambert,Bruxelles,Belgique,France,,,,,,Sans objet,
+Vote,2022-04-24,Présidentielle 2022,Présidentielle,2,Mario,Voté,Strasbourg,Strasbourg,France,France,Candidat,Marine Le Pen,,Rassemblement national,Extrême droite,Certain,
+Vote,2022-04-24,Présidentielle 2022,Présidentielle,2,Luigi,Voté,Strasbourg,Strasbourg,France,France,Candidat,Emmanuel Macron,,La République en Marche,Centre,Certain,
+Vote,2022-06-05,Législatives 2022,Législatives,1,Link,Voté,Woluwe-Saint-Lambert,Bruxelles,Belgique,4e circonscription des Français établis hors de France,Candidat,Cécilia Gondard,,Parti socialiste (NUPES),Gauche,Certain,Candidate NUPES (PS) : choix confirmé par l'utilisateur
+Vote,2022-06-19,Législatives 2022,Législatives,2,Link,Voté,Woluwe-Saint-Lambert,Bruxelles,Belgique,4e circonscription des Français établis hors de France,Candidat,Cécilia Gondard,,Parti socialiste (NUPES),Gauche,Certain,Communiqué par l'utilisateur : Gondard aux deux seconds tours
+Vote,2024-06-09,Européennes 2024,Européennes,1,Link,Voté,Meise,Meise,Belgique,"Belgique, collège électoral néerlandophone",Liste,PVDA,Rudi Kennes,PVDA (PTB),Extrême gauche,Certain,"Liste n°8 du collège néerlandophone. Couleur : première position de la fiche Wikipédia encore présente dans la grille (gauche radicale supprimée), donc extrême gauche, à valider"
+Vote,2024-06-30,Législatives 2024,Législatives,1,Link,Voté,Meise,Bruxelles,Belgique,4e circonscription des Français établis hors de France,Candidat,Cécilia Gondard,,Parti socialiste (Nouveau Front populaire),Gauche,Certain,Déduit de LFI ou affilié : candidate unique du NFP dans la circonscription
+Vote,2024-07-07,Législatives 2024,Législatives,2,Link,Voté,Meise,Bruxelles,Belgique,4e circonscription des Français établis hors de France,Candidat,Cécilia Gondard,,Parti socialiste (Nouveau Front populaire),Gauche,Certain,Communiqué par l'utilisateur : Gondard aux deux seconds tours
+Vote,2024-10-13,Communales (Belgique) 2024,Communales (Belgique),1,Link,Voté,Meise,Meise,Belgique,Meise,Liste,Groen,,Groen,Gauche,Certain,Nom exact de la liste locale à préciser. Couleur : décision de l'utilisateur (Groen = Gauche)
+Vote,2026-05-31,Consulaires 2026,Consulaires,1,Link,Voté,Meise,Bruxelles,Belgique,Circonscription consulaire de Belgique,Liste,La Belgique en commun,,La France insoumise,Gauche,Certain,"Liste LFI de la circonscription de Belgique, identifiée à partir de LFI. Modalité (urne ou internet) non renseignée"
+Finaliste,2012-05-06,Présidentielle 2012,Présidentielle,2,,,,,,France,Candidat,François Hollande,,Parti socialiste,Gauche,,
+Finaliste,2012-05-06,Présidentielle 2012,Présidentielle,2,,,,,,France,Candidat,Nicolas Sarkozy,,Union pour un mouvement populaire,Droite,,
+Finaliste,2012-06-17,Législatives 2012,Législatives,2,,,,,,2e circonscription du Cher,Candidat,Nicolas Sansu,,Front de gauche (PCF),Gauche,,
+Finaliste,2015-03-29,Départementales 2015,Départementales,2,,,,,,Canton de Chârost,Binôme,Philippe Charrette / Nicole Progin,,Union de la droite (divers droite),Droite,,
+Finaliste,2015-03-29,Départementales 2015,Départementales,2,,,,,,Canton de Chârost,Binôme,Roger Jacquet / Nadine Méchin,,"Front de gauche (PCF, PG)",Gauche,,
+Finaliste,2015-12-13,Régionales 2015,Régionales,2,,,,,,Région Centre-Val de Loire,Liste,Union de la gauche,François Bonneau,Parti socialiste (avec EELV),Gauche,,
+Finaliste,2015-12-13,Régionales 2015,Régionales,2,,,,,,Région Centre-Val de Loire,Liste,Union de la droite,Philippe Vigier,"LR, UDI, MoDem",Droite,,
+Finaliste,2015-12-13,Régionales 2015,Régionales,2,,,,,,Région Centre-Val de Loire,Liste,Front national,Philippe Loiseau,Front national,Extrême droite,,
+Finaliste,2017-05-07,Présidentielle 2017,Présidentielle,2,,,,,,France,Candidat,Emmanuel Macron,,En Marche !,Centre,,
+Finaliste,2017-05-07,Présidentielle 2017,Présidentielle,2,,,,,,France,Candidat,Marine Le Pen,,Front national,Extrême droite,,
+Finaliste,2017-06-18,Législatives 2017,Législatives,2,,,,,,1re circonscription d'Indre-et-Loire,Candidat,Philippe Chalumeau,,La République en marche,Centre,,
+Finaliste,2017-06-18,Législatives 2017,Législatives,2,,,,,,1re circonscription d'Indre-et-Loire,Candidat,Jean-Patrick Gille,,Parti socialiste,Gauche,,
+Finaliste,2022-04-24,Présidentielle 2022,Présidentielle,2,,,,,,France,Candidat,Emmanuel Macron,,La République en Marche,Centre,,
+Finaliste,2022-04-24,Présidentielle 2022,Présidentielle,2,,,,,,France,Candidat,Marine Le Pen,,Rassemblement national,Extrême droite,,
+Finaliste,2022-06-19,Législatives 2022,Législatives,2,,,,,,4e circonscription des Français établis hors de France,Candidat,Pieyre-Alexandre Anglade,,La République en Marche (Ensemble),Centre,,
+Finaliste,2022-06-19,Législatives 2022,Législatives,2,,,,,,4e circonscription des Français établis hors de France,Candidat,Cécilia Gondard,,Parti socialiste (NUPES),Gauche,,
+Finaliste,2024-07-07,Législatives 2024,Législatives,2,,,,,,4e circonscription des Français établis hors de France,Candidat,Pieyre-Alexandre Anglade,,Renaissance (Ensemble),Centre,,
+Finaliste,2024-07-07,Législatives 2024,Législatives,2,,,,,,4e circonscription des Français établis hors de France,Candidat,Cécilia Gondard,,Parti socialiste (Nouveau Front populaire),Gauche,,
