@@ -1,0 +1,170 @@
+table Fact_Vote
+	lineageTag: 103eb8f6-6ca9-4ca3-b344-d6e8221fb77e
+
+	column Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 10b2dfba-a17e-472a-b43f-04760fcbcb50
+		summarizeBy: none
+		sourceColumn: Date
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Élection
+		dataType: string
+		lineageTag: a90efc01-3a76-453e-b553-3739ac003350
+		summarizeBy: none
+		sourceColumn: Élection
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Type d''élection'
+		dataType: string
+		lineageTag: 4feb9e41-54a1-4055-8621-7fba20e4f863
+		summarizeBy: none
+		sourceColumn: Type d'élection
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tour
+		dataType: int64
+		formatString: 0
+		lineageTag: cb37c5e1-91a5-412b-a7f9-192319bc195b
+		summarizeBy: none
+		sourceColumn: Tour
+
+		annotation SummarizationSetBy = Automatic
+
+	column Personne
+		dataType: string
+		lineageTag: 621bf7f2-85c7-41f7-b656-da2558f16a01
+		summarizeBy: none
+		sourceColumn: Personne
+
+		annotation SummarizationSetBy = Automatic
+
+	column Participation
+		dataType: string
+		lineageTag: fae7b967-be03-4cc3-af54-8a60776d9348
+		summarizeBy: none
+		sourceColumn: Participation
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Commune de résidence'
+		dataType: string
+		lineageTag: 75cbc615-8099-43d2-8deb-acfcc96312ba
+		summarizeBy: none
+		sourceColumn: Commune de résidence
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Lieu de vote'
+		dataType: string
+		lineageTag: 440cb93d-c216-457c-acf7-f4db68521ad8
+		summarizeBy: none
+		sourceColumn: Lieu de vote
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Pays du lieu de vote'
+		dataType: string
+		lineageTag: 96ea2d71-b345-4be2-8e53-e0405a6bc408
+		summarizeBy: none
+		sourceColumn: Pays du lieu de vote
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Territoire du scrutin'
+		dataType: string
+		lineageTag: 805d3889-6f96-4ed1-b820-6b9df1b7b4fd
+		summarizeBy: none
+		sourceColumn: Territoire du scrutin
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nature du choix'
+		dataType: string
+		lineageTag: a1839dc3-9f9e-4c85-921b-ddbb0d5b3fd0
+		summarizeBy: none
+		sourceColumn: Nature du choix
+
+		annotation SummarizationSetBy = Automatic
+
+	column Choix
+		dataType: string
+		lineageTag: b6f18704-6fb5-4cba-9b04-2f857b809cd4
+		summarizeBy: none
+		sourceColumn: Choix
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tête de liste'
+		dataType: string
+		lineageTag: 12d5eb9e-0d7d-4cb9-85b8-381d1f54042c
+		summarizeBy: none
+		sourceColumn: Tête de liste
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Parti ou étiquette'
+		dataType: string
+		lineageTag: c8ca8e88-b4d5-406a-afb2-4b8273dcb8f7
+		summarizeBy: none
+		sourceColumn: Parti ou étiquette
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Couleur politique'
+		dataType: string
+		lineageTag: b64b722b-4dc5-4c4b-865e-1c83d16731b9
+		summarizeBy: none
+		sourceColumn: Couleur politique
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Certitude du choix'
+		dataType: string
+		lineageTag: 011497e5-5ed6-4cf0-8636-85df2b12e03a
+		summarizeBy: none
+		sourceColumn: Certitude du choix
+
+		annotation SummarizationSetBy = Automatic
+
+	column Remarque
+		dataType: string
+		lineageTag: 816e394d-8755-4cc4-8e3f-7188940ed011
+		summarizeBy: none
+		sourceColumn: Remarque
+
+		annotation SummarizationSetBy = Automatic
+
+	column ElectionKey
+		dataType: string
+		lineageTag: 74ed8876-c273-4ed4-9268-01377cc5c818
+		summarizeBy: none
+		sourceColumn: ElectionKey
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Fact_Vote = m
+		mode: import
+		queryGroup: Facts
+		source =
+				let
+				    Source = Base,
+				    #"Filtered Rows" = Table.SelectRows(Source, each ([Type de ligne] = "Vote")),
+				    #"Removed Columns" = Table.RemoveColumns(#"Filtered Rows",{"Type de ligne"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,36 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-BE
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+queryGroup Dimensions
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup Facts
+
+	annotation PBI_QueryGroupOrder = 1
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["Dim_Couleur","Dim_Élection","Dim_Lieu","Dim_Personne","Dim_Scrutin","Dim_TypeScrutin","Dim_Tour","Base","Path","Fact_Vote","Fact_Finaliste","#Mesures"]
+
+annotation PBI_ProTooling = ["DevMode","DaxQueryView_Desktop"]
+
+ref table Dim_Couleur
+ref table Dim_Tour
+ref table Dim_Élection
+ref table Dim_Lieu
+ref table Dim_Personne
+ref table Dim_Scrutin
+ref table Fact_Vote
+ref table Fact_Finaliste
+ref table Dim_Date
+ref table #Mesures
+
+ref cultureInfo en-US
+

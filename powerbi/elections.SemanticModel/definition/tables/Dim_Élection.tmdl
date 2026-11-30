@@ -1,0 +1,77 @@
+table Dim_Élection
+	lineageTag: f7ac616d-e3cf-4144-99e9-dd6478678f32
+
+	column Élection
+		dataType: string
+		lineageTag: 162dda13-3575-44be-a270-47d420d1db88
+		summarizeBy: none
+		sourceColumn: Élection
+		sortByColumn: Rang
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Type d''élection'
+		dataType: string
+		lineageTag: ca5396c3-4fd4-4206-9dbf-776db875623a
+		summarizeBy: none
+		sourceColumn: Type d'élection
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Date Premier Tour'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: a0abc5f3-ba9c-482e-b3d5-3e7206e0ef7e
+		summarizeBy: none
+		sourceColumn: Date Premier Tour
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Abréviation
+		dataType: string
+		lineageTag: 9524396e-723d-48fa-9c42-cb5ba727eb6f
+		summarizeBy: none
+		sourceColumn: Abréviation
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nombre de tours max'
+		dataType: int64
+		formatString: 0
+		lineageTag: 2b9e87c8-86b2-42c3-a38f-9e9ffec41576
+		summarizeBy: none
+		sourceColumn: Nombre de tours max
+
+		annotation SummarizationSetBy = User
+
+	column Rang = RANKX('Dim_Élection','Dim_Élection'[Date Premier Tour],,ASC,DENSE)
+		formatString: 0
+		lineageTag: c899b554-bef6-47d8-b876-5bedfd388914
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Élection = m
+		mode: import
+		queryGroup: Dimensions
+		source =
+				let
+				    Source = Fact_Vote,
+				    #"Removed Other Columns" = Table.SelectColumns(Source,{"Date", "Élection", "Type d'élection", "Tour"}),
+				    #"Grouped Rows" = Table.Group(#"Removed Other Columns", {"Élection", "Type d'élection"}, {{"Date Premier Tour", each List.Min([Date]), type nullable date}}),
+				    #"Merged Queries" = Table.NestedJoin(#"Grouped Rows", {"Type d'élection"}, Dim_TypeScrutin, {"Type d'élection"}, "Dim_TypeScrutin", JoinKind.LeftOuter),
+				    #"Expanded Dim_TypeScrutin" = Table.ExpandTableColumn(#"Merged Queries", "Dim_TypeScrutin", {"Abréviation", "Nombre de tours max"}, {"Abréviation", "Nombre de tours max"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Expanded Dim_TypeScrutin",{{"Date Premier Tour", type date}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

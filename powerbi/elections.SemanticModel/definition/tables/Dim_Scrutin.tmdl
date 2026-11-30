@@ -1,0 +1,26 @@
+table Dim_Scrutin
+	lineageTag: 22289c54-98bd-4b0d-872f-34e98cb0afc0
+
+	column ElectionKey
+		dataType: string
+		lineageTag: 513f1e0e-498a-4b0d-afd6-9f5f807b0370
+		summarizeBy: none
+		sourceColumn: ElectionKey
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Scrutin = m
+		mode: import
+		queryGroup: Dimensions
+		source =
+				let
+				    Source = Base,
+				    #"Grouped Rows" = Table.Group(Source, {"ElectionKey"}, {{"Count", each Table.RowCount(_), Int64.Type}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Grouped Rows",{"Count"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

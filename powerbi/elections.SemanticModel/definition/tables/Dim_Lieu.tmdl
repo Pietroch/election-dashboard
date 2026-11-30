@@ -1,0 +1,39 @@
+table Dim_Lieu
+	lineageTag: a2687310-80de-464d-8581-082cb7d9d4c9
+
+	column Commune
+		dataType: string
+		lineageTag: 14fd85a3-183a-4ed0-b226-4912a86f3283
+		summarizeBy: none
+		sourceColumn: Commune
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Pays du lieu de vote'
+		dataType: string
+		lineageTag: 8e90c988-f9b9-4914-9647-9e399d824f08
+		summarizeBy: none
+		sourceColumn: Pays du lieu de vote
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Lieu = m
+		mode: import
+		queryGroup: Dimensions
+		source =
+				let
+				    Source = Base,
+				    #"Removed Other Columns" = Table.SelectColumns(Source,{"Commune de résidence", "Lieu de vote", "Pays du lieu de vote"}),
+				    #"Unpivoted Columns" = Table.UnpivotOtherColumns(#"Removed Other Columns", {"Pays du lieu de vote"}, "Attribute", "Value"),
+				    #"Grouped Rows" = Table.Group(#"Unpivoted Columns", {"Value", "Pays du lieu de vote"}, {{"Count", each Table.RowCount(_), Int64.Type}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Grouped Rows",{"Count"}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Removed Columns",{{"Value", "Commune"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

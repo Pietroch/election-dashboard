@@ -1,0 +1,30 @@
+table Dim_Date
+	lineageTag: cbb56d9c-0824-4186-8203-2874d779e6ac
+	dataCategory: Time
+
+	column Date
+		isKey
+		formatString: Long Date
+		lineageTag: 4d3dca9c-e01b-4a29-b646-98a1ef7930ab
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Year = YEAR(Dim_Date[Date])
+		dataType: int64
+		formatString: 0
+		lineageTag: 59ab96c5-427b-4e48-a6b3-dc4920449efc
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Date = calculated
+		mode: import
+		source = CALENDAR(DATE(YEAR(MIN(Fact_Vote[Date])),1,1),DATE(YEAR(MAX(Fact_Vote[Date])),12,31))
+
+	annotation PBI_Id = a8d7dbe128d748dbbe74f8c4149420d7
+

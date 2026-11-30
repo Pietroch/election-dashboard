@@ -1,0 +1,112 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "name": "1172cc07976b8141361e",
+  "position": {
+    "x": 67.112462006079028,
+    "y": 41.823708206686931,
+    "z": 0,
+    "height": 200.36474164133739,
+    "width": 816.048632218845,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "#Mesures"
+                    }
+                  },
+                  "Property": "Lignes de vote"
+                }
+              },
+              "queryRef": "#Mesures.Lignes de vote",
+              "nativeQueryRef": "Lignes de vote"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "#Mesures"
+                    }
+                  },
+                  "Property": "Votes exprimés connus"
+                }
+              },
+              "queryRef": "#Mesures.Votes exprimés connus",
+              "nativeQueryRef": "Votes exprimés connus"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "#Mesures"
+                    }
+                  },
+                  "Property": "Blancs ou nuls"
+                }
+              },
+              "queryRef": "#Mesures.Blancs ou nuls",
+              "nativeQueryRef": "Blancs ou nuls"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "#Mesures"
+                    }
+                  },
+                  "Property": "Abstentions"
+                }
+              },
+              "queryRef": "#Mesures.Abstentions",
+              "nativeQueryRef": "Abstentions"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "#Mesures"
+                    }
+                  },
+                  "Property": "À confirmer"
+                }
+              },
+              "queryRef": "#Mesures.À confirmer",
+              "nativeQueryRef": "À confirmer"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "#Mesures"
+                  }
+                },
+                "Property": "Lignes de vote"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

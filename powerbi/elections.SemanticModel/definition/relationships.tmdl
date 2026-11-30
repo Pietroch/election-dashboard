@@ -1,0 +1,41 @@
+relationship AutoDetected_cfb851ce-a84e-4ed2-90f5-1be53a5b05e0
+	fromColumn: Fact_Vote.'Couleur politique'
+	toColumn: Dim_Couleur.'Couleur politique'
+
+relationship AutoDetected_9cd857e6-9cde-4ccd-896d-5bf360090c83
+	fromColumn: Fact_Finaliste.'Couleur politique'
+	toColumn: Dim_Couleur.'Couleur politique'
+
+relationship AutoDetected_bafd45f7-a177-43c1-ac89-0f1aa347132b
+	fromColumn: Fact_Vote.Personne
+	toColumn: Dim_Personne.Personne
+
+relationship AutoDetected_d9d12511-a623-4f02-b522-b23ab23b8eb3
+	fromColumn: Fact_Vote.ElectionKey
+	toColumn: Dim_Scrutin.ElectionKey
+
+relationship AutoDetected_fa169303-0c8c-4ab6-9460-b63f0c398ce6
+	fromColumn: Fact_Finaliste.ElectionKey
+	toColumn: Dim_Scrutin.ElectionKey
+
+relationship 3805afe8-a403-e0b3-b9bf-1a3fc74c563a
+	fromColumn: Fact_Vote.'Lieu de vote'
+	toColumn: Dim_Lieu.Commune
+
+relationship 853d914f-08af-ea7a-cd4f-004c730feeef
+	isActive: false
+	fromColumn: Fact_Vote.'Commune de résidence'
+	toColumn: Dim_Lieu.Commune
+
+relationship fde71e36-99ae-b4ee-57ac-006951864141
+	fromColumn: Fact_Vote.Tour
+	toColumn: Dim_Tour.Tour
+
+relationship 26cc7817-86f6-2919-6e05-8d9ee9f81973
+	fromColumn: Fact_Vote.Élection
+	toColumn: Dim_Élection.Élection
+
+relationship db196581-7396-77ab-4cae-b182775d6786
+	fromColumn: Fact_Vote.Date
+	toColumn: Dim_Date.Date
+

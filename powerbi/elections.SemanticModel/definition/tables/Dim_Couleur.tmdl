@@ -1,0 +1,54 @@
+table Dim_Couleur
+	lineageTag: 739e7b05-3688-406b-b699-71521fea979d
+
+	column 'Couleur politique'
+		dataType: string
+		lineageTag: 66e0d3ef-4fa6-4c12-bd43-656fef8754ee
+		summarizeBy: none
+		sourceColumn: Couleur politique
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Couleur fond'
+		dataType: string
+		lineageTag: 4fe2dd75-6f7c-4c76-bfb9-8593b0c306fe
+		summarizeBy: none
+		sourceColumn: Couleur fond
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Couleur texte'
+		dataType: string
+		lineageTag: af7bb512-cc0a-4c6e-a4e0-d3359e673720
+		summarizeBy: none
+		sourceColumn: Couleur texte
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ordre
+		dataType: int64
+		formatString: 0
+		lineageTag: 433348fd-6ecf-4436-b23f-4fc361694d8e
+		summarizeBy: none
+		sourceColumn: Ordre
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = User
+
+	partition Dim_Couleur = m
+		mode: import
+		queryGroup: Dimensions
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45Wcq0oKTq8KjdVIT2xNDkjVUlHyRCIlc0dDU0MTUAsNzBQitWJVnKHKTECSThbGhsYG6ApcU7NKykCKTEGSxg5G0GUGDsaORsYgJW4FOVnloCUgI03cjNzc0E3Be6oFJhaU5AKAxdDN1NnZLWxAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Couleur politique" = _t, Ordre = _t, #"Couleur fond" = _t, #"Couleur texte" = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Couleur politique", type text}, {"Ordre", Int64.Type}, {"Couleur fond", type text}, {"Couleur texte", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+
