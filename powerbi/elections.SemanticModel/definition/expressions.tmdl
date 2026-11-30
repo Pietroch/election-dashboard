@@ -1,0 +1,35 @@
+expression Path = "C:\Users\Pierre\Desktop\dev\election-dashboard\data\sample\elections.csv" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 3bb4d71a-5d7c-4ae9-bf37-09bf77dc71e7
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+
+expression Base =
+		let
+		    Source = Csv.Document(File.Contents(Path),[Delimiter=",", Columns=18, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+		    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+		    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Type de ligne", type text}, {"Date", type date}, {"Élection", type text}, {"Type d'élection", type text}, {"Tour", Int64.Type}, {"Personne", type text}, {"Participation", type text}, {"Commune de résidence", type text}, {"Lieu de vote", type text}, {"Pays du lieu de vote", type text}, {"Territoire du scrutin", type text}, {"Nature du choix", type text}, {"Choix", type text}, {"Tête de liste", type text}, {"Parti ou étiquette", type text}, {"Couleur politique", type text}, {"Certitude du choix", type text}, {"Remarque", type text}}),
+		    #"Replaced Value" = Table.ReplaceValue(#"Changed Type","",null,Replacer.ReplaceValue,{"Personne", "Participation", "Commune de résidence", "Lieu de vote", "Pays du lieu de vote", "Territoire du scrutin", "Nature du choix", "Choix", "Tête de liste", "Parti ou étiquette", "Couleur politique", "Certitude du choix", "Remarque"}),
+		    #"Added Custom" = Table.AddColumn(#"Replaced Value", "ElectionKey", each [Élection]  & " - Tour " & Number.ToText([Tour]) & " - " & [Territoire du scrutin])
+		in
+		    #"Added Custom"
+	lineageTag: b58d5a56-8ef9-45f4-9f83-8105e0c035df
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression Dim_TypeScrutin =
+		let
+		    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("VY5LCoMwEIavIlm1IEJ7BK27FopbcRHqKAN52Dx6p5wjF+skSkN38/9fZr6MI3uaGCzOoByCEMDqvWlouLKpHtk9hhWt4A4/YKlNudDeG73FAEplSDGxS2YPr/CFGxcZUSprtxg2bhxI8h48VeXBkKxaHWz4c3ZaSp9RdWpBrPj2cCZKfVO1/c/faWW94GjyjZTK3+jiEoMBNXu5C5YDTl8=", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Type d'élection" = _t, Abréviation = _t, #"Nombre de tours max" = _t]),
+		    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Type d'élection", type text}, {"Abréviation", type text}, {"Nombre de tours max", Int64.Type}})
+		in
+		    #"Changed Type"
+	lineageTag: fcf8055d-5238-4da1-a898-3dde262084f9
+	queryGroup: Dimensions
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,118 @@
+table Fact_Finaliste
+	lineageTag: 146ac883-5be9-4fcd-a1d6-8ff48f51cff1
+
+	column 'Type de ligne'
+		dataType: string
+		lineageTag: 1b348a29-37b1-4cbe-b3b7-55f32d9b8734
+		summarizeBy: none
+		sourceColumn: Type de ligne
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 9a27fcca-9b5c-4b87-9956-8ddd2ee0092d
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Élection
+		dataType: string
+		lineageTag: 38fa21f2-c73c-4977-94c3-b97795fc7d91
+		summarizeBy: none
+		sourceColumn: Élection
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Type d''élection'
+		dataType: string
+		lineageTag: ff250670-3c2d-4bbe-ab3d-08c586401a58
+		summarizeBy: none
+		sourceColumn: Type d'élection
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tour
+		dataType: int64
+		formatString: 0
+		lineageTag: 9d68a4f6-fcc4-4866-908e-8c9ec5cc8116
+		summarizeBy: none
+		sourceColumn: Tour
+
+		annotation SummarizationSetBy = User
+
+	column 'Territoire du scrutin'
+		dataType: string
+		lineageTag: 3968d6ff-6466-45a8-83bc-087dba6a3164
+		summarizeBy: none
+		sourceColumn: Territoire du scrutin
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nature du choix'
+		dataType: string
+		lineageTag: 92a409f7-9d65-4063-9cd8-e2fc089bf918
+		summarizeBy: none
+		sourceColumn: Nature du choix
+
+		annotation SummarizationSetBy = Automatic
+
+	column Choix
+		dataType: string
+		lineageTag: 0ecf369f-94ae-4c24-b795-8c142ad489e4
+		summarizeBy: none
+		sourceColumn: Choix
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tête de liste'
+		dataType: string
+		lineageTag: da0b1b23-3c78-434d-a5ec-aa1ca0bad222
+		summarizeBy: none
+		sourceColumn: Tête de liste
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Parti ou étiquette'
+		dataType: string
+		lineageTag: 07b2675b-5f6c-4fe2-b8b2-2cb4d24fd107
+		summarizeBy: none
+		sourceColumn: Parti ou étiquette
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Couleur politique'
+		dataType: string
+		lineageTag: d6304e21-0014-47d6-bf51-04729a8eac22
+		summarizeBy: none
+		sourceColumn: Couleur politique
+
+		annotation SummarizationSetBy = Automatic
+
+	column ElectionKey
+		dataType: string
+		lineageTag: ad6b6dd6-7bae-4247-969a-621fd447ec26
+		summarizeBy: none
+		sourceColumn: ElectionKey
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Fact_Finaliste = m
+		mode: import
+		queryGroup: Facts
+		source =
+				let
+				    Source = Base,
+				    #"Filtered Rows" = Table.SelectRows(Source, each ([Type de ligne] = "Finaliste")),
+				    #"Removed Columns" = Table.RemoveColumns(#"Filtered Rows",{"Personne", "Participation", "Commune de résidence", "Lieu de vote", "Pays du lieu de vote", "Certitude du choix", "Remarque"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

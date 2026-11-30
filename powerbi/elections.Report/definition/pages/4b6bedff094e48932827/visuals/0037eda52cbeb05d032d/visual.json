@@ -1,0 +1,52 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "name": "0037eda52cbeb05d032d",
+  "position": {
+    "x": 67.112462006079028,
+    "y": 492.15805471124622,
+    "z": 3000,
+    "height": 199.39209726443769,
+    "width": 808.26747720364745,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "#Mesures"
+                    }
+                  },
+                  "Property": "Lieu de vote récent"
+                }
+              },
+              "queryRef": "#Mesures.Lieu de vote récent",
+              "nativeQueryRef": "Lieu de vote récent"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "#Mesures"
+                    }
+                  },
+                  "Property": "Résidence récente"
+                }
+              },
+              "queryRef": "#Mesures.Résidence récente",
+              "nativeQueryRef": "Résidence récente"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

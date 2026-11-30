@@ -1,0 +1,28 @@
+table Dim_Personne
+	lineageTag: 4dc4e42e-c57d-4bc1-9962-8dcedaa5ef66
+
+	column Personne
+		dataType: string
+		lineageTag: 314abee5-3fb1-4681-8bb8-826448ee15a9
+		summarizeBy: none
+		sourceColumn: Personne
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Personne = m
+		mode: import
+		queryGroup: Dimensions
+		source =
+				let
+				    Source = Base,
+				    #"Removed Other Columns" = Table.SelectColumns(Source,{"Personne"}),
+				    #"Grouped Rows" = Table.Group(#"Removed Other Columns", {"Personne"}, {{"Count", each Table.RowCount(_), Int64.Type}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Grouped Rows",{"Count"}),
+				    #"Filtered Rows" = Table.SelectRows(#"Removed Columns", each ([Personne] <> null))
+				in
+				    #"Filtered Rows"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,34 @@
+table Dim_Tour
+	lineageTag: 00de4046-974e-4d91-9230-4ce80e01d8ff
+
+	column Tour
+		dataType: int64
+		formatString: 0
+		lineageTag: 395e8131-e0a6-414a-a67f-b2ae39c7eb71
+		summarizeBy: none
+		sourceColumn: Tour
+
+		annotation SummarizationSetBy = Automatic
+
+	column Libellé
+		dataType: string
+		lineageTag: 0738a080-750f-472f-99a1-bc63c62f9637
+		summarizeBy: none
+		sourceColumn: Libellé
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Tour = m
+		mode: import
+		queryGroup: Dimensions
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WMlTSUQrJLy1SMFSK1YlWMoJxjZRiYwE=", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Tour = _t, Libellé = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Tour", Int64.Type}, {"Libellé", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

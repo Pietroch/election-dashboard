@@ -1,0 +1,404 @@
+table #Mesures
+	lineageTag: 3046f137-3910-4452-ba34-a4406de18622
+
+	measure 'Lignes de vote' = COUNTROWS(Fact_Vote)
+		formatString: 0
+		lineageTag: b1cd386a-7b5f-41e2-89ff-c2e81394aab2
+
+	measure 'Votes exprimés connus' =
+			
+			CALCULATE(
+			    [Lignes de vote],
+			    Fact_Vote[Participation] = "Voté",
+			    Fact_Vote[Choix] <> BLANK()
+			)
+		formatString: 0
+		lineageTag: fb1d515b-0aa2-43dd-9c40-8e361142dc4f
+
+	measure 'Blancs ou nuls' =
+			
+			COALESCE(
+			    CALCULATE( [Lignes de vote], Fact_Vote[Participation] IN { "Blanc", "Nul" } ),
+			    0
+			)
+		formatString: 0
+		lineageTag: 105c551e-949a-46b9-b2be-25922b9c4e6e
+
+	measure Abstentions =
+			
+			COALESCE(
+			    CALCULATE( [Lignes de vote], Fact_Vote[Participation] = "Abstention" ),
+			    0
+			)
+		formatString: 0
+		lineageTag: ab6ec858-39fc-4325-bccb-4ec0ad28d81c
+
+	measure 'À confirmer' =
+			
+			COALESCE(
+			    CALCULATE( [Lignes de vote], Fact_Vote[Certitude du choix] IN { "Probable", "Inconnu" } ),
+			    0
+			)
+		formatString: 0
+		lineageTag: 074dab5e-f27c-45ff-b516-7e49aaddfd98
+
+	measure 'Couleur dominante' =
+			
+			VAR Couleurs =
+			    ADDCOLUMNS( Dim_Couleur, "@Votes", [Votes exprimés connus] )
+			VAR AvecVotes =
+			    FILTER( Couleurs, [@Votes] > 0 )
+			RETURN
+			    COALESCE(
+			        MAXX(
+			            TOPN( 1, AvecVotes, [@Votes], DESC, Dim_Couleur[Ordre], ASC ),
+			            Dim_Couleur[Couleur politique]
+			        ),
+			        "—"
+			    )
+		lineageTag: a984ecc6-a7f3-4d76-8de4-ec0ff2387ef9
+
+	measure 'Lieu de vote récent' =
+			
+			VAR Derniere =
+			    CALCULATETABLE(
+			        TOPN( 1, Fact_Vote, Fact_Vote[Date], DESC ),
+			        REMOVEFILTERS( 'Dim_Élection' )
+			    )
+			RETURN
+			    COALESCE(
+			        MAXX( Derniere, Fact_Vote[Lieu de vote] & " (" & Fact_Vote[Pays du lieu de vote] & ")" ),
+			        "—"
+			    )
+		lineageTag: a1bd1473-2310-42a5-b33b-432d4e0ad932
+
+	measure 'Résidence récente' =
+			
+			VAR Derniere =
+			    CALCULATETABLE(
+			        TOPN( 1, Fact_Vote, Fact_Vote[Date], DESC ),
+			        REMOVEFILTERS( 'Dim_Élection' )
+			    )
+			RETURN
+			    COALESCE( MAXX( Derniere, Fact_Vote[Commune de résidence] ), "—" )
+		lineageTag: 1b00f0ad-ff41-4157-be12-be28ad3ec7d6
+
+	measure 'Changements T1 vers T2' =
+			
+			COALESCE(
+			    SUMX(
+			        VALUES( 'Dim_Élection'[Élection] ),
+			        VAR C1 =
+			            CALCULATE(
+			                SELECTEDVALUE( Fact_Vote[Couleur politique] ),
+			                Fact_Vote[Tour] = 1,
+			                Fact_Vote[Choix] <> BLANK()
+			            )
+			        VAR C2 =
+			            CALCULATE(
+			                SELECTEDVALUE( Fact_Vote[Couleur politique] ),
+			                Fact_Vote[Tour] = 2,
+			                Fact_Vote[Choix] <> BLANK()
+			            )
+			        RETURN
+			            IF( NOT ISBLANK( C1 ) && NOT ISBLANK( C2 ) && C1 <> C2, 1, 0 )
+			    ),
+			    0
+			)
+		formatString: 0
+		lineageTag: e793efd5-e20d-487a-8c47-a73edd8ac08b
+
+	measure 'Choix affiché' =
+			
+			VAR AucuneLigneElection =
+			    ISEMPTY( CALCULATETABLE( Fact_Vote, REMOVEFILTERS( Dim_Tour ) ) )
+			VAR NbTours = MAX( 'Dim_Élection'[Nombre de tours max] )
+			VAR Participation = SELECTEDVALUE( Fact_Vote[Participation] )
+			VAR Choix = SELECTEDVALUE( Fact_Vote[Choix] )
+			VAR Certitude = SELECTEDVALUE( Fact_Vote[Certitude du choix] )
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        AucuneLigneElection, BLANK(),
+			        ISEMPTY( Fact_Vote ), IF( NbTours = 1, "Scrutin à un seul tour", "Pas de second tour ici" ),
+			        Participation = "Blanc", "Vote blanc",
+			        Participation = "Nul", "Vote nul",
+			        Participation = "Abstention", "Abstention",
+			        Participation = "Inconnue", "Participation inconnue",
+			        ISBLANK( Choix ), "A voté · choix inconnu",
+			        Choix & IF( Certitude = "Probable", " (probable)", "" )
+			    )
+		lineageTag: d56bb705-5c25-475b-85cd-bec65a7575d9
+
+	measure 'Fond case' =
+			
+			VAR Participation = SELECTEDVALUE( Fact_Vote[Participation] )
+			VAR Couleur = SELECTEDVALUE( Fact_Vote[Couleur politique] )
+			VAR Fond =
+			    IF(
+			        Participation = "Voté",
+			        LOOKUPVALUE( Dim_Couleur[Couleur fond], Dim_Couleur[Couleur politique], Couleur )
+			    )
+			RETURN
+			    COALESCE( Fond, "#F3F1EC" )
+		lineageTag: f31efa85-c713-47de-a132-f5c9a52a1bce
+
+	measure 'Texte case' =
+			
+			VAR Participation = SELECTEDVALUE( Fact_Vote[Participation] )
+			VAR Couleur = SELECTEDVALUE( Fact_Vote[Couleur politique] )
+			VAR Texte =
+			    IF(
+			        Participation = "Voté",
+			        LOOKUPVALUE( Dim_Couleur[Couleur texte], Dim_Couleur[Couleur politique], Couleur )
+			    )
+			RETURN
+			    COALESCE( Texte, "#5B5A56" )
+		lineageTag: ae536cda-f2b9-498e-bb97-203dbae8cb64
+
+	measure 'Finaliste visible' =
+			
+			CALCULATE(
+			    COUNTROWS( Fact_Finaliste ),
+			    TREATAS( VALUES( Fact_Vote[ElectionKey] ), Fact_Finaliste[ElectionKey] )
+			)
+		formatString: 0
+		lineageTag: dd7251cf-e856-44f6-848a-320c4ae9b6c2
+
+	measure 'Finaliste choisi' =
+			
+			IF(
+			    ISBLANK( [Finaliste visible] ),
+			    BLANK(),
+			    VAR ChoixFinaliste = SELECTEDVALUE( Fact_Finaliste[Choix] )
+			    RETURN
+			        IF(
+			            CALCULATE(
+			                COUNTROWS( Fact_Vote ),
+			                Fact_Vote[Tour] = 2,
+			                Fact_Vote[Participation] = "Voté",
+			                Fact_Vote[Choix] = ChoixFinaliste,
+			                TREATAS( VALUES( Fact_Finaliste[ElectionKey] ), Fact_Vote[ElectionKey] )
+			            ) > 0,
+			            1,
+			            0
+			        )
+			)
+		formatString: 0
+		lineageTag: c791bccc-df43-447b-99d4-ffe16c6961f7
+
+	measure 'Statut second tour' =
+			
+			IF(
+			    ISBLANK( [Finaliste visible] ),
+			    BLANK(),
+			    VAR P =
+			        CALCULATE(
+			            SELECTEDVALUE( Fact_Vote[Participation] ),
+			            Fact_Vote[Tour] = 2,
+			            TREATAS( VALUES( Fact_Finaliste[ElectionKey] ), Fact_Vote[ElectionKey] )
+			        )
+			    VAR C =
+			        CALCULATE(
+			            SELECTEDVALUE( Fact_Vote[Choix] ),
+			            Fact_Vote[Tour] = 2,
+			            TREATAS( VALUES( Fact_Finaliste[ElectionKey] ), Fact_Vote[ElectionKey] )
+			        )
+			    RETURN
+			        SWITCH(
+			            TRUE(),
+			            P = "Blanc", "Vote blanc",
+			            P = "Nul", "Vote nul",
+			            P = "Abstention", "Abstention",
+			            P = "Inconnue", "Participation inconnue",
+			            P = "Voté" && ISBLANK( C ), "Choix inconnu",
+			            BLANK()
+			        )
+			)
+		lineageTag: d6695358-3981-46fa-8fe4-7da03cbd46c7
+
+	measure Votant = SELECTEDVALUE( Dim_Personne[Personne], "Cette personne" )
+		lineageTag: 18cd1f11-7d02-4c1a-8c24-951797234bdd
+
+	measure 'Analyse - dominante' =
+			
+			VAR Dom = [Couleur dominante]
+			VAR Total = [Votes exprimés connus]
+			VAR NDom = CALCULATE( [Votes exprimés connus], Dim_Couleur[Couleur politique] = Dom )
+			VAR NProb = CALCULATE( [Votes exprimés connus], Fact_Vote[Certitude du choix] = "Probable" )
+			RETURN
+			    IF(
+			        ISBLANK( Total ),
+			        "Aucun choix connu sur cette sélection.",
+			        [Votant] & " vote surtout " & Dom & " : " & NDom & " vote(s) sur " & Total & " connus"
+			            & IF( NProb > 0, ", dont " & NProb & " probable(s)", "" ) & "."
+			    )
+		lineageTag: 68d200f8-11b8-442f-89ea-d1759f0124b5
+
+	measure 'Analyse - premier tour' =
+			
+			VAR T1 =
+			    FILTER(
+			        ADDCOLUMNS(
+			            VALUES( 'Dim_Élection'[Élection] ),
+			            "@Couleur",
+			                CALCULATE(
+			                    SELECTEDVALUE( Fact_Vote[Couleur politique] ),
+			                    Fact_Vote[Tour] = 1,
+			                    Fact_Vote[Choix] <> BLANK()
+			                ),
+			            "@Rang", CALCULATE( MAX( 'Dim_Élection'[Rang] ) ),
+			            "@Libellé",
+			                CALCULATE( MAX( 'Dim_Élection'[Abréviation] ) ) & " " & RIGHT( 'Dim_Élection'[Élection], 4 )
+			        ),
+			        NOT ISBLANK( [@Couleur] )
+			    )
+			VAR Nb = COUNTROWS( T1 )
+			VAR Uniques = COUNTROWS( DISTINCT( SELECTCOLUMNS( T1, "c", [@Couleur] ) ) )
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        Nb = 0, BLANK(),
+			        Uniques = 1, "Au premier tour, reste fidèle à la couleur " & MAXX( T1, [@Couleur] ) & ".",
+			        "Au premier tour : "
+			            & CONCATENATEX( T1, [@Couleur] & " (" & [@Libellé] & ")", " → ", [@Rang], ASC )
+			            & "."
+			    )
+		lineageTag: 1f2c033f-f8bc-47a6-a801-2d040f147785
+
+	measure 'Analyse - changements' =
+			
+			VAR Liste =
+			    FILTER(
+			        ADDCOLUMNS(
+			            VALUES( 'Dim_Élection'[Élection] ),
+			            "@C1",
+			                CALCULATE(
+			                    SELECTEDVALUE( Fact_Vote[Couleur politique] ),
+			                    Fact_Vote[Tour] = 1,
+			                    Fact_Vote[Choix] <> BLANK()
+			                ),
+			            "@C2",
+			                CALCULATE(
+			                    SELECTEDVALUE( Fact_Vote[Couleur politique] ),
+			                    Fact_Vote[Tour] = 2,
+			                    Fact_Vote[Choix] <> BLANK()
+			                ),
+			            "@Rang", CALCULATE( MAX( 'Dim_Élection'[Rang] ) ),
+			            "@Libellé",
+			                CALCULATE( MAX( 'Dim_Élection'[Abréviation] ) ) & " " & RIGHT( 'Dim_Élection'[Élection], 4 )
+			        ),
+			        NOT ISBLANK( [@C1] ) && NOT ISBLANK( [@C2] ) && [@C1] <> [@C2]
+			    )
+			RETURN
+			    IF(
+			        COUNTROWS( Liste ) = 0,
+			        "Aucun changement de couleur connu entre les deux tours.",
+			        "Change de couleur entre les deux tours : "
+			            & CONCATENATEX( Liste, [@Libellé] & " (" & [@C1] & " → " & [@C2] & ")", ", ", [@Rang], ASC )
+			            & "."
+			    )
+		lineageTag: e8057d7b-4e9e-4012-bc33-2ed2d15c8672
+
+	measure 'Analyse - non-votes' =
+			
+			VAR BN = [Blancs ou nuls]
+			VAR AB = [Abstentions]
+			RETURN
+			    IF(
+			        BN + AB = 0,
+			        "Aucun vote blanc, nul ni abstention.",
+			        BN & " vote(s) blanc ou nul, " & AB & " abstention(s)."
+			    )
+		lineageTag: 3e1a3e7b-a77b-47e3-8afe-94bee41a9ed0
+
+	measure 'Analyse - à confirmer' =
+			
+			VAR Lignes =
+			    FILTER( Fact_Vote, Fact_Vote[Certitude du choix] IN { "Probable", "Inconnu" } )
+			RETURN
+			    IF(
+			        ISEMPTY( Lignes ),
+			        BLANK(),
+			        "À confirmer : "
+			            & CONCATENATEX(
+			                Lignes,
+			                RELATED( 'Dim_Élection'[Abréviation] ) & " " & RIGHT( Fact_Vote[Élection], 4 )
+			                    & " T" & Fact_Vote[Tour] & " (" & LOWER( Fact_Vote[Certitude du choix] ) & ")",
+			                ", ",
+			                Fact_Vote[Date], ASC
+			            )
+			            & "."
+			    )
+		lineageTag: 2fc4cc97-9528-4970-a1d9-88488ba1107f
+
+	measure 'Analyse - lieux' =
+			
+			VAR Lieux =
+			    ADDCOLUMNS(
+			        CALCULATETABLE( VALUES( Fact_Vote[Lieu de vote] ), REMOVEFILTERS( 'Dim_Élection' ) ),
+			        "@Première", CALCULATE( MIN( Fact_Vote[Date] ), REMOVEFILTERS( 'Dim_Élection' ) )
+			    )
+			RETURN
+			    "Lieux de vote : " & CONCATENATEX( Lieux, Fact_Vote[Lieu de vote], " → ", [@Première], ASC ) & "."
+		lineageTag: 40911b6f-f103-46a7-ba86-94186d8426e4
+
+	measure 'Analyse - résidences' =
+			
+			VAR Lieux =
+			    ADDCOLUMNS(
+			        CALCULATETABLE( VALUES( Fact_Vote[Commune de résidence] ), REMOVEFILTERS( 'Dim_Élection' ) ),
+			        "@Première", CALCULATE( MIN( Fact_Vote[Date] ), REMOVEFILTERS( 'Dim_Élection' ) )
+			    )
+			RETURN
+			    "Résidences : " & CONCATENATEX( Lieux, Fact_Vote[Commune de résidence], " → ", [@Première], ASC ) & "."
+		lineageTag: 521f66c0-5b43-41a3-a709-93dc86d98c8b
+
+	measure 'Texte analyse' =
+			
+			VAR L2 = [Analyse - premier tour]
+			VAR L5 = [Analyse - à confirmer]
+			RETURN
+			    IF(
+			        NOT HASONEVALUE( Dim_Personne[Personne] ),
+			        "Sélectionnez un votant.",
+			        [Analyse - dominante] & UNICHAR( 10 )
+			            & IF( ISBLANK( L2 ), "", L2 & UNICHAR( 10 ) )
+			            & [Analyse - changements] & UNICHAR( 10 )
+			            & [Analyse - non-votes] & UNICHAR( 10 )
+			            & IF( ISBLANK( L5 ), "", L5 & UNICHAR( 10 ) )
+			            & [Analyse - lieux] & UNICHAR( 10 )
+			            & [Analyse - résidences]
+			    )
+		lineageTag: b5bc0582-71d3-497d-899f-44718cc2eba4
+
+	measure 'Fond couleur dominante' =
+			
+			COALESCE(
+			    LOOKUPVALUE( Dim_Couleur[Couleur fond], Dim_Couleur[Couleur politique], [Couleur dominante] ),
+			    "#F3F1EC"
+			)
+		lineageTag: 7ab4e4f5-2761-4c08-a860-0590c1e27695
+
+	measure 'Texte couleur dominante' =
+			
+			COALESCE(
+			    LOOKUPVALUE( Dim_Couleur[Couleur texte], Dim_Couleur[Couleur politique], [Couleur dominante] ),
+			    "#1B1B1A"
+			)
+		lineageTag: 3b54796d-f102-4438-a6b3-9002c5edb64a
+
+	partition #Mesures = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"Column1"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

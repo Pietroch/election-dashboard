@@ -1,0 +1,152 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 576.06026728068287,
+            "y": -50
+          },
+          "nodeIndex": "Dim_Couleur",
+          "nodeLineageTag": "739e7b05-3688-406b-b699-71521fea979d",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 10
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 432.52513806620573
+          },
+          "nodeIndex": "Dim_Élection",
+          "nodeLineageTag": "f7ac616d-e3cf-4144-99e9-dd6478678f32",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 996.52492318258919,
+            "y": 435.32711043421864
+          },
+          "nodeIndex": "Dim_Lieu",
+          "nodeLineageTag": "a2687310-80de-464d-8581-082cb7d9d4c9",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 7
+        },
+        {
+          "location": {
+            "x": 819.18160904488866,
+            "y": 876.44042446865365
+          },
+          "nodeIndex": "Dim_Personne",
+          "nodeLineageTag": "4dc4e42e-c57d-4bc1-9962-8dcedaa5ef66",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 8
+        },
+        {
+          "location": {
+            "x": 688.52774514930945,
+            "y": 470.17697159530223
+          },
+          "nodeIndex": "Dim_Scrutin",
+          "nodeLineageTag": "22289c54-98bd-4b0d-872f-34e98cb0afc0",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 2.6638419134905291,
+            "y": 0
+          },
+          "nodeIndex": "Dim_Tour",
+          "nodeLineageTag": "00de4046-974e-4d91-9230-4ce80e01d8ff",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 334.16036257646243,
+            "y": 176.145271891388
+          },
+          "nodeIndex": "Fact_Finaliste",
+          "nodeLineageTag": "146ac883-5be9-4fcd-a1d6-8ff48f51cff1",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 473.88281793150043,
+            "y": 680.95748939870191
+          },
+          "nodeIndex": "Fact_Vote",
+          "nodeLineageTag": "103eb8f6-6ca9-4ca3-b344-d6e8221fb77e",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 9
+        },
+        {
+          "location": {
+            "x": 1251.8271411012604,
+            "y": 401.76617986463958
+          },
+          "nodeIndex": "Dim_Date",
+          "nodeLineageTag": "cbb56d9c-0824-4186-8203-2874d779e6ac",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 968.96805567859951,
+            "y": 164.98916137292667
+          },
+          "nodeIndex": "#Mesures",
+          "nodeLineageTag": "3046f137-3910-4452-ba34-a4406de18622",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 4
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 89.19259052056951,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}
